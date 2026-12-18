@@ -31,28 +31,27 @@ Utilizei o comando **sudo apt install openssh-server** no server Ubuntu para ver
 ![Configurando o SSH](images/config-ssh.jpg)
 
 ## 2. Criando os usuários e as senhas
-No server Ubuntu criado, adicionei 5 usuários e forneci uma senha para cada. Desses 5, 2 possuíam nomes de usuário e senhas muito comuns. Para os outros 3, adicionei senhas fortes e nomes de usuário mais incomuns.
+Para este cenário fictício, simulei o sistema de uma pequena empresa com 5 funcionários. No server Ubuntu criado, adicionei 5 usuários e forneci uma senha para cada. Desses 5, 2 possuíam nomes de usuário e senhas muito comuns. Para os outros 3, adicionei senhas fortes e nomes de usuário mais atípicos.
 
-Utilizei **useradd -m nome_de_usuario** para adicionar os usuários e **passwd nome_de_usuario** para fornecer as senhas.
 
-## 3. Criando as wordlists
-Para criar as wordlists, pesquisei pelas senhas mais comuns no Brasil, e encontrei um ranking da NordPass (https://nordpass.com/most-common-passwords-list/). 
+## 3. Criando as wordlists no Kali
+Agora, vamos utilizar a outra VM com Kali Linux para criar as wordlists e realizar o ataque. Para isso, por se tratar de uma simulação demonstrativa, é possível apenas criar uma lista contendo os logins/senha corretos. Porém, para adicionar um toque de realidade ao desafio, pesquisei pelas senhas mais comuns no Brasil, encontrei um ranking da NordPass (https://nordpass.com/most-common-passwords-list/) e utilizei-o para montar a wordlist de senhas.
 Para os nomes de usuário, utilizei palavras curtas e simples, comumente vistas em ambientes corporativos.
 
-Aqui, há diversas formas possíveis de criação das listas. Nas aulas teóricas foi ensinado o comando **echo -e "user01\nuser02\nuser02" > users.txt**
+Aqui, há diversas formas possíveis de criação das listas. Nas aulas teóricas, foi ensinado o comando **echo -e "user01\nuser02\nuser03" > users.txt**
 
 
 Pessoalmente, optei por usar o nano, por achar mais simples e viável quando o arquivo possui muitas linhas. Então, executei os comandos:
 
 
-**nano users.txt** - digitei 10 nomes de usuários comuns (em um cenário real, usaríamos mais. por se tratar de uma pequena demonstração, limitei a 10).
+**nano users.txt** - Digitei 10 nomes de usuários comuns (Em um cenário real, usaríamos mais. Por se tratar de uma pequena demonstração, limitei a 10).
 
 
-**nano passwords.txt** - digitei 10 senhas comuns baseando-me no ranking da Nordpass.
+**nano passwords.txt** - Digitei 10 senhas comuns baseando-me no ranking da Nordpass.
 
 
 ## 4. Executando o ataque
-Para executar o ataque, utilizei o comando: medusa -h {ip alvo} -U users.txt -P passwords.txt -M ssh -t 6.
+Para executar o ataque, utilizei o comando: **medusa -h {ip alvo} -U users.txt -P passwords.txt -M ssh -t 6**
 
 
 O resultado: account found nos dois usuários com a senha fraca:
@@ -72,7 +71,7 @@ Executando exatamente o mesmo comando de ataque utilizado anteriormente, começa
 
 Nos logs do server Ubuntu, conseguimos ver o filtro do fail2ban em ação:  ![Logs filtro fail2ban](images/fail2filter.jpg)
 
-O que mostra que, nesse cenário simulado, o fail2ban obteve êxito em proteger o server de um ataque de Brute Force.
+O que mostra que, nesse cenário simulado, o fail2ban obteve êxito em proteger o server de um ataque de Brute Force e banir o IP do atacante.
 
 
 ## 6. Limitações
