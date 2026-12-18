@@ -1,5 +1,5 @@
 # Simulacao-de-Brute-Force-com-Kali-Linux-e-Medusa
-Lab prático do curso de cybersegurança da DIO em parceria com o Santander Open Academy
+Laboratório prático do curso de cybersegurança da DIO em parceria com o Santander Open Academy.
 
 # Desafio: Brute Force utilizando Kali Linux e Medusa
 
@@ -19,19 +19,19 @@ OBS²: Sei que, por se tratar de VMs locais, não seria necessário censurar os 
   
 **Passo a passo:**
 # 1. Configurando o SSH:
-Utilizei **sudo apt install openssh-server** no server Ubuntu para verificar se o SSH já estava instalado. Feito isso:
+Utilizei o comando **sudo apt install openssh-server** no server Ubuntu para verificar se o SSH já estava instalado. Feito isso:
 
 
-**sudo systemctl enable --now ssh** para iniciar o serviço
+**sudo systemctl enable --now ssh** para iniciar o serviço.
 
 
-**sudo systemctl status ssh** para verificar se o serviço estava ativo
+**sudo systemctl status ssh** para verificar se o serviço estava ativo.
 
 
 ![Configurando o SSH](images/config-ssh.jpg)
 
 ## 2. Criando os usuários e as senhas
-No server ubuntu criado, adicionei 5 usuários e forneci uma senha para cada. Desses 5, 2 possuíam nomes de usuário e senhas muito comuns. Para os outros 3, adicionei senhas fortes e nomes de usuário mais incomuns.
+No server Ubuntu criado, adicionei 5 usuários e forneci uma senha para cada. Desses 5, 2 possuíam nomes de usuário e senhas muito comuns. Para os outros 3, adicionei senhas fortes e nomes de usuário mais incomuns.
 
 Utilizei **useradd -m nome_de_usuario** para adicionar os usuários e **passwd nome_de_usuario** para fornecer as senhas.
 
@@ -67,7 +67,7 @@ Para tentar mitigar meu próprio ataque, implementei o fail2ban no server Ubuntu
 Criei um arquivo para configuração local com **sudo nano /etc/fail2ban/jail.local** e utilizei os seguintes valores de teste:
 ![Configuracoes fail2ban](images/fail2ban-config.jpg)
 
-Executando exatamente o mesmo comando de ataque utilizado anteriormente, começa a aparecer uma mensagem de "failed to connect". ![Falha de conexão](imagens/fail2connect.jpg)
+Executando exatamente o mesmo comando de ataque utilizado anteriormente, começa a aparecer uma mensagem de "failed to connect". ![Falha de conexão](imagens/fail-port22.jpg)
 Nos logs do server Ubuntu, conseguimos ver o filtro do fail2ban em ação:  ![Logs filtro fail2ban](images/fail2filter.jpg)
 
 O que mostra que, nesse cenário simulado, o fail2ban obteve êxito em proteger o server de um ataque de Brute Force.
