@@ -67,7 +67,9 @@ Para tentar mitigar meu próprio ataque, implementei o fail2ban no server Ubuntu
 Criei um arquivo para configuração local com **sudo nano /etc/fail2ban/jail.local** e utilizei os seguintes valores de teste:
 ![Configuracoes fail2ban](images/fail2ban-config.jpg)
 
-Executando exatamente o mesmo comando de ataque utilizado anteriormente, começa a aparecer uma mensagem de "failed to connect". ![Falha de conexão](imagens/fail-port22.jpg)
+Executando exatamente o mesmo comando de ataque utilizado anteriormente, começa a aparecer uma mensagem de "failed to connect". ![Falha de conexão](images/fail-port22.jpg).
+
+
 Nos logs do server Ubuntu, conseguimos ver o filtro do fail2ban em ação:  ![Logs filtro fail2ban](images/fail2filter.jpg)
 
 O que mostra que, nesse cenário simulado, o fail2ban obteve êxito em proteger o server de um ataque de Brute Force.
